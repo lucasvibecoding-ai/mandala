@@ -190,28 +190,57 @@ export async function recordPurchase(input: RecordPurchaseInput): Promise<void> 
 //   Gift (checkbox), Gift To (email), Gift Recipient Name, Gift Send At (date+time, GMT),
 //   Gift Send Local (text), Gift Sent (checkbox), Gift Sent At (date+time).
 
+//   Gift Send Time (text, "Fri Dec 25, 8:00 am, Europe/London") and Gift Timezone (text, "Europe/London"):
+//   owner 2026-12-01, "so there cant be any confusion".
+
+/** The send time in their chosen time zone, e.g. "Fri Dec 25, 8:00 am, Europe/London". */
+export function exactSendTime(at: Date, tz: string): string {
+  try {
+    const p: Record<string, string> = {};
+    for (const x of new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
+    }).formatToParts(at)) p[x.type] = x.value;
+    return `${p.weekday} ${p.month} ${p.day}, ${p.hour}:${p.minute} ${(p.dayPeriod || '').toLowerCase()}, ${tz}`;
+  } catch {
+    return `${at.toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+  }
+}
+
+/** PATCH gift columns; a column that doesn't exist yet is skipped (Airtable would reject the whole request). */
+async function patchGiftFields(config: AirtableConfig, id: string, fields: Record<string, unknown>): Promise<void> {
+  const f = { ...fields };
+  for (let i = 0; i < 12 && Object.keys(f).length; i++) {
+    try {
+      await airtableFetch(config, `Purchases/${id}`, { method: 'PATCH', body: JSON.stringify({ fields: f }) });
+      return;
+    } catch (err) {
+      const m = String(err).match(/Unknown field name: \\?"([^"\\]+)\\?"/);
+      if (!m || !(m[1] in f)) throw err;
+      console.warn(`Airtable: no "${m[1]}" column in Purchases yet, skipped`);
+      delete f[m[1]];
+    }
+  }
+}
+
 export async function recordGiftFields(
   transactionId: string,
-  gift: { to: string; name: string; sendAt: Date; sendLocal: string; sentAt: Date | null },
+  gift: { to: string; name: string; sendAt: Date; sendLocal: string; sentAt: Date | null; immediate: boolean; tz: string },
 ): Promise<void> {
   const config = getConfig();
   if (!config) return;
   try {
     const id = await findPurchaseIdByTransactionId(config, transactionId);
     if (!id) return;
-    await airtableFetch(config, `Purchases/${id}`, {
-      method: 'PATCH',
-      body: JSON.stringify({
-        fields: {
-          Gift: true,
-          'Gift To': gift.to,
-          'Gift Recipient Name': gift.name,
-          'Gift Send At': gift.sendAt.toISOString(),
-          'Gift Send Local': gift.sendLocal || 'Immediately',
-          'Gift Sent': !!gift.sentAt,
-          ...(gift.sentAt ? { 'Gift Sent At': gift.sentAt.toISOString() } : {}),
-        },
-      }),
+    await patchGiftFields(config, id, {
+      Gift: true,
+      'Gift To': gift.to,
+      'Gift Recipient Name': gift.name,
+      'Gift Send At': gift.sendAt.toISOString(),
+      'Gift Send Local': gift.sendLocal || 'Immediately',
+      'Gift Send Time': gift.immediate ? 'Immediately' : exactSendTime(gift.sendAt, gift.tz),
+      'Gift Timezone': gift.immediate ? 'Immediately' : gift.tz,
+      'Gift Sent': !!gift.sentAt,
+      ...(gift.sentAt ? { 'Gift Sent At': gift.sentAt.toISOString() } : {}),
     });
   } catch (err) {
     console.error('Airtable gift fields failed (columns created yet?):', err);
@@ -223,8 +252,5 @@ export async function markGiftSentInAirtable(transactionId: string): Promise<voi
   if (!config) return;
   const id = await findPurchaseIdByTransactionId(config, transactionId);
   if (!id) return;
-  await airtableFetch(config, `Purchases/${id}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ fields: { 'Gift Sent': true, 'Gift Sent At': new Date().toISOString() } }),
-  });
+  await patchGiftFields(config, id, { 'Gift Sent': true, 'Gift Sent At': new Date().toISOString() });
 }

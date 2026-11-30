@@ -546,6 +546,8 @@ export async function POST(request: Request) {
               sendAt: gift.sendAt,
               sendLocal: giftOrder.sendLocal,
               sentAt: gift.sentAt,
+              immediate: !giftOrder.sendAt,
+              tz: giftOrder.sendTz || 'UTC',
             });
           }
         }
