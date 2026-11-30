@@ -3,11 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import CheckoutButton from "../CheckoutButton";
 import FaqAccordion from "../FaqAccordion";
-import GiftBar from "./GiftBar";
+import CountdownBar from "../CountdownBar";
 import GiftCard from "./GiftCard";
 import { headers } from "next/headers";
 import { currencyForCountry, currencySymbol } from "../../lib/pricing";
-import { BF_ANCHOR, BlackFridayTag, isBlackFriday } from "../../lib/black-friday";
 
 export const metadata: Metadata = {
   title: "Mandala Masterclass: Gift Someone You Love A Calm New Hobby",
@@ -57,10 +56,10 @@ export default async function GiftPage() {
   );
   const priceBox = (id?: string) => (
     <div id={id} className="checkout-box" style={{ maxWidth: 520, margin: '0 auto', padding: '40px 44px', borderRadius: 14, border: '2px solid rgba(199,145,91,0.45)', background: '#ffffff', boxShadow: '0 4px 24px rgba(0,0,0,0.06)', textAlign: 'center' }}>
-      {bf ? <><BlackFridayTag /><div className="price-old">{sym}{BF_ANCHOR}</div></> : <div className="price-old price-value">A {sym}97 value</div>}
+      <div className="price-old price-value">A {sym}97 value</div>
       <p className="now-only" style={{ fontSize: 44, color: 'var(--ink)', fontWeight: 700, marginBottom: 8 }}>Gift it for <span style={{ color: '#2d4a8f' }}>{sym}49.99</span></p>
       <div className="price-note">One time payment. <span className="lifetime-break" />Lifetime access for them.</div>
-      <div style={{ marginTop: 20 }}><CheckoutButton href="/checkout?gift=1" label={<>Give This Gift</>} /></div>
+      <div style={{ marginTop: 20 }}><CheckoutButton /></div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 20 }}>
         <div style={{ flex: 1, height: 1, background: 'rgba(0,0,0,0.12)' }} />
         <p style={{ margin: 0, fontWeight: 500, fontSize: 16, whiteSpace: 'nowrap', color: 'var(--ink-muted)' }} className="guarantee-text">90 Day Money Back Guarantee</p>
@@ -77,10 +76,9 @@ export default async function GiftPage() {
     </div>
   );
 
-  const bf = isBlackFriday();
   return (
     <main className="overflow-hidden">
-      <GiftBar />
+      <CountdownBar />
 
       <style dangerouslySetInnerHTML={{ __html: `
         :root {
@@ -440,8 +438,7 @@ export default async function GiftPage() {
                   <li>A pad of drawing paper</li>
                   <li>A pencil and a ruler</li>
                 </ul>
-                <p>All together it&apos;s <strong>under {sym}30</strong> at any stationery shop, and they can start the moment they open the gift email.</p>
-                <p style={{ marginBottom: 0 }}><strong>Good news: we provide Amazon links for all of them.</strong></p>
+                <p style={{ marginBottom: 0 }}>All together it&apos;s <strong>under {sym}30</strong> at any stationery shop, and they can start the moment they open the gift email.</p>
               </div>
             </div>
           </section>
@@ -544,14 +541,14 @@ export default async function GiftPage() {
             <div className="module-card">
               <div className="module-label">Module 5</div>
               <h3><span style={{ color: 'var(--accent)' }}>Advanced Mandalas</span> (Multi-Ring Compositions)</h3>
-              <div className="module-sub">The traditional next step after the Core Motifs. Layers, color, and depth &#8212; the full sacred geometry of classical mandala art.</div>
+              <div className="module-sub">The traditional next step after the Core Motifs. Layers, color, and depth: the full sacred geometry of classical mandala art.</div>
               <div className="module-body">
                 <div className="module-img"><Image src="/module5.webp" alt="Module 5 - Advanced Mandalas" fill style={{ objectFit: 'cover' }} /></div>
                 <ul>
                   <li>&#10022; <strong>Multi-ring structure:</strong> the foundational technique that gives your mandala weight and depth</li>
                   <li>&#10022; <strong>Negative space and breathing room:</strong> how pattern density and open space bring movement and atmosphere</li>
                   <li>&#10022; <strong>Layered motifs and nested symmetry:</strong> combining patterns to suggest entire worlds inside a single circle</li>
-                  <li>&#10022; <strong>Classical composition:</strong> center, middle, and outer &#8212; the three-depth rule behind every great mandala</li>
+                  <li>&#10022; <strong>Classical composition:</strong> center, middle, and outer (the three-depth rule behind every great mandala)</li>
                 </ul>
               </div>
             </div>
@@ -591,7 +588,7 @@ export default async function GiftPage() {
                   <li>&#10022; <strong>10 line-art templates</strong> ranging from beginner to advanced, sized for both Letter and A4 paper</li>
                   <li>&#10022; <strong>Every symmetry style covered</strong> (4-fold, 6-fold, 8-fold, 12-fold) so you practice each grid system on a real composition</li>
                   <li>&#10022; <strong>Themed range</strong> (lunar, floral, geometric, chakra) so you can match your mood to your mandala</li>
-                  <li>&#10022; <strong>High-resolution PDFs</strong> that print crisp every time &#8212; no pixelation, no faint lines</li>
+                  <li>&#10022; <strong>High-resolution PDFs</strong> that print crisp every time: no pixelation, no faint lines</li>
                 </ul>
               </div>
             </div>
@@ -599,14 +596,14 @@ export default async function GiftPage() {
             <div className="bonus-card">
               <div className="bonus-header"><div className="bonus-label">Bonus 2</div><div className="bonus-value">{sym}37 value</div></div>
               <h3>The <span style={{ color: 'var(--accent)' }}>Intention Series:</span> 10 Ritual Mandala Templates</h3>
-              <div className="bonus-desc">10 more templates &#8212; but each one is a ritual. Every mandala is paired with a specific intention, an intention card to read before you start, and a suggested palette tied to that meaning. Drawing it becomes a practice, not just a coloring page.</div>
+              <div className="bonus-desc">10 more templates, but each one is a ritual. Every mandala is paired with a specific intention, an intention card to read before you start, and a suggested palette tied to that meaning. Drawing it becomes a practice, not just a coloring page.</div>
               <div className="bonus-body">
                 <div className="bonus-img"><Image src="/bonus2.webp" alt="Bonus 2 - The Intention Series: 10 Ritual Mandala Templates" fill style={{ objectFit: 'cover' }} /></div>
                 <ul>
-                  <li>&#10022; <strong>10 templates, each tied to a specific intention</strong> &#8212; gratitude, release, focus, peace, abundance, courage, clarity, healing, presence, and joy</li>
-                  <li>&#10022; <strong>An intention card with each template</strong> &#8212; a short reflection to read before you draw so the practice has a center</li>
+                  <li>&#10022; <strong>10 templates, each tied to a specific intention</strong>: gratitude, release, focus, peace, abundance, courage, clarity, healing, presence, and joy</li>
+                  <li>&#10022; <strong>An intention card with each template</strong>: a short reflection to read before you draw so the practice has a center</li>
                   <li>&#10022; <strong>A suggested palette for every intention</strong> so the color you use carries the meaning, not just the look</li>
-                  <li>&#10022; <strong>Designed to be drawn slowly</strong> &#8212; symmetry simple enough that your mind can rest while your hand works</li>
+                  <li>&#10022; <strong>Designed to be drawn slowly</strong>: symmetry simple enough that your mind can rest while your hand works</li>
                 </ul>
               </div>
             </div>
@@ -639,8 +636,8 @@ export default async function GiftPage() {
               <div className="bonus-body">
                 <div className="bonus-img"><Image src="/megabonus.webp" alt="Mega Bonus - The Master Color Series: 10 Fully Colored Mandalas" fill style={{ objectFit: 'cover' }} /></div>
                 <ul>
-                  <li>&#10022; <strong>10 fully colored mandalas</strong> photographed in detail &#8212; each one a complete, frame-ready reference piece</li>
-                  <li>&#10022; <strong>The exact palette for every piece</strong> &#8212; hex codes, pen brands, and pencil names so you can recreate the look</li>
+                  <li>&#10022; <strong>10 fully colored mandalas</strong> photographed in detail: each one a complete, frame-ready reference piece</li>
+                  <li>&#10022; <strong>The exact palette for every piece</strong>: hex codes, pen brands, and pencil names so you can recreate the look</li>
                   <li>&#10022; <strong>Step-by-step color order</strong> showing which rings get colored first and how the layers build into depth</li>
                   <li>&#10022; <strong>Matching blank templates included</strong> so you can color each one yourself before designing your own from scratch</li>
                 </ul>
