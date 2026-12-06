@@ -457,9 +457,9 @@ export default async function Home() {
               <div className="module-body">
                 <div className="module-img"><Image src="/module2.webp" alt="Module 2 - Your Mandala Toolkit" fill style={{ objectFit: 'cover' }} /></div>
                 <ul>
-                  <li>&#10022; The <strong>{sym}30 shopping list</strong> with exact product links that gives you everything you need for your first 10+ mandalas</li>
-                  <li>&#10022; The <strong>best pens for beginners</strong> and why a single mid-weight fineliner is your secret weapon</li>
-                  <li>&#10022; <strong>Compass vs freehand:</strong> when to use each and why most beginners pick the wrong one</li>
+                  <li>&#10022; The <strong>{sym}30 shopping list</strong>: everything you need for your first 10+ mandalas, shown one by one</li>
+                  <li>&#10022; The <strong>best pens for beginners</strong>: why a smooth fineliner you can control matters more than the brand</li>
+                  <li>&#10022; <strong>Compass vs freehand:</strong> which lines need the compass and which you can draw by hand</li>
                   <li>&#10022; How to <strong>set up your drawing station</strong> at any desk or kitchen table in 10 minutes</li>
                 </ul>
               </div>

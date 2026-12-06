@@ -6,9 +6,10 @@ export type Material = { name: string; note: string; query: string };
 
 export const MATERIALS: Material[] = [
   { name: 'Fineliner pens', note: 'A set of black pens in a few tip sizes', query: 'black fineliner pens set drawing' },
-  { name: 'Drawing compass', note: 'For perfect circles', query: 'drawing compass geometry' },
-  { name: 'Drawing paper pad', note: 'Smooth white paper, A4 or Letter', query: 'smooth drawing paper pad A4' },
-  { name: 'Pencil and ruler', note: 'Any HB pencil and a clear 30 cm ruler', query: 'HB pencils and clear ruler 30cm' },
+  { name: 'Black marker', note: 'A bullet-tip marker to fill big areas and draw bold dots', query: 'black marker bullet tip' },
+  { name: 'Compass and protractor', note: 'For perfect circles and dividing them into equal parts', query: 'compass protractor geometry set' },
+  { name: 'Drawing paper pad', note: 'Smooth white paper, A4 or Letter, 100 to 150 GSM', query: 'smooth drawing paper pad A4 150gsm' },
+  { name: 'Pencil, eraser and ruler', note: 'Any HB pencil, a white eraser and a clear 30 cm ruler', query: 'HB pencils eraser clear ruler 30cm' },
 ];
 
 // Amazon store per buyer country (Vercel's x-vercel-ip-country); everyone else gets amazon.com.

@@ -9,15 +9,15 @@ const faqs = [
   },
   {
     q: 'How much does everything cost to get started?',
-    a: "Under $30 total. A beginner fineliner set ($10 to $15), a quality compass ($8 to $12), and a pad of cartridge paper ($5 to $10). The course includes a complete shopping guide with links. You do NOT need expensive specialty supplies.",
+    a: "Under $30 total. A beginner set of black fineliners and a black marker ($10 to $15), a school geometry set with a compass, protractor and ruler ($6 to $10), a pencil and eraser, and a pad of drawing paper ($5 to $10). You'll find an Amazon link for each one at mandalapractice.com/materials. You do NOT need expensive specialty supplies.",
   },
   {
     q: 'Will you tell me which materials to buy and where to get them?',
-    a: "Yes. Module 2 walks you through exactly which materials to start with based on the mandalas you want to draw first. It also includes a shopping guide with specific links so you know exactly where to buy everything and what to avoid.",
+    a: "Yes. Module 2 shows you every tool, one by one: paper, pencil, eraser, ruler, compass, protractor, fineliners and a marker. Our materials page (mandalapractice.com/materials) has an Amazon link for each one.",
   },
   {
     q: 'What materials do I need for my first mandala?',
-    a: "Everything you need costs under $30. A basic starter kit includes: a set of fineliner pens, a compass, a ruler, a pad of cartridge or Bristol paper, and a pencil. Module 2 covers exactly what to buy and where.",
+    a: "Everything you need costs under $30. A basic starter kit: a set of black fineliner pens, a black marker, a compass, a protractor, a ruler, a pencil, an eraser and a pad of smooth drawing paper (100 to 150 GSM). Module 2 shows you each one. For the colored mandala lesson you'll also want a few colored brush pens (optional).",
   },
   {
     q: 'Can I do this in a small apartment?',
@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: 'Will this work with materials available in my country?',
-    a: "Yes. The materials used in this course are available worldwide through online retailers. Fineliner sets, compasses, and drawing paper ship internationally, and most other supplies are available anywhere. The course covers alternatives for hard-to-find items.",
+    a: "Yes. The materials used in this course are available worldwide through online retailers. Fineliner sets, compasses, and drawing paper ship internationally, and most other supplies are available anywhere. Any brand works, and once you're comfortable you only need a pen and paper.",
   },
   {
     q: 'How much time does a mandala take?',
